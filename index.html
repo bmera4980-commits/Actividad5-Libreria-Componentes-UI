@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema UI — Gestión de Refugio y Bienestar Animal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="ui-container">
+    <!-- Encabezado principal -->
+    <header class="ui-header">
+      <h1 class="ui-header__title">Sistema UI — Gestión de Refugio y Bienestar Animal</h1>
+      <p class="ui-header__subtitle">
+        Catálogo de componentes modulares en HTML5 y CSS3 para el seguimiento médico y hogar temporal.
+      </p>
+    </header>
+
+    <!-- Sección de Alertas y Badges -->
+    <section class="ui-section" aria-labelledby="titulo-badges">
+      <h2 id="titulo-badges" class="ui-section__title">Indicadores de Prioridad y Estado</h2>
+      <div class="badge-group">
+        <span class="badge badge-high">Prioridad Crítica</span>
+        <span class="badge badge-medium">En Tratamiento</span>
+        <span class="badge badge-low">Recuperado</span>
+        <span class="badge badge-available">Listo para Hogar</span>
+      </div>
+    </section>
+
+    <!-- Sección de Botones -->
+    <section class="ui-section" aria-labelledby="titulo-botones">
+      <h2 id="titulo-botones" class="ui-section__title">Acciones e Interacción</h2>
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary">Nuevo ingreso</button>
+        <button type="button" class="btn btn-secondary">Consultar historial</button>
+        <button type="button" class="btn btn-danger">Alerta médica</button>
+      </div>
+    </section>
+
+    <!-- Sección de Formulario -->
+    <section class="ui-section" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario" class="ui-section__title">Ficha de Ingreso al Albergue</h2>
+      <form class="case-form" onsubmit="event.preventDefault();">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre-animal" class="form-label">Nombre asignado</label>
+            <input
+              type="text"
+              id="nombre-animal"
+              class="form-control"
+              placeholder="Ej. Bruno / REF-042"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="especie-animal" class="form-label">Especie</label>
+            <select id="especie-animal" class="form-control">
+              <option value="">Elegir categoría...</option>
+              <option value="canino">Canino</option>
+              <option value="felino">Felino</option>
+              <option value="silvestre">Fauna menor / Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sector-reporte" class="form-label">Ubicacion del reporte</label>
+            <input
+              type="text"
+              id="sector-reporte"
+              class="form-control"
+              placeholder="Ej. Av. Principal, Parque Norte"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="nivel-urgencia" class="form-label">Nivel de urgencia</label>
+            <select id="nivel-urgencia" class="form-control">
+              <option value="baja">Estable (Revisión general)</option>
+              <option value="media">Moderado (Requiere seguimiento)</option>
+              <option value="alta">Crítico (Atención inmediata)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Registrar reporte</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Sección de Tarjetas de Animales -->
+    <section class="ui-section" aria-labelledby="titulo-tarjetas">
+      <h2 id="titulo-tarjetas" class="ui-section__title">Expedientes Activos</h2>
+      <div class="animals-grid">
+
+        <!-- Tarjeta 1 -->
+        <article class="animal-card">
+          <div>
+            <div class="animal-card__header">
+              <div>
+                <h3 class="animal-card__name">Kira</h3>
+                <p class="animal-card__meta">Canino · Pastor Mestizo · 4 años</p>
+              </div>
+              <span class="badge badge-high">Prioridad Crítica</span>
+            </div>
+            <p class="animal-card__description">
+              Presenta cuadro de desnutrición severa y lesión ocular; ingresada a sala de cuidados intensivos.
+            </p>
+          </div>
+          <div class="animal-card__footer">
+            <button type="button" class="btn btn-primary">Iniciar protocolo</button>
+            <button type="button" class="btn btn-danger">Urgencia</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="animal-card">
+          <div>
+            <div class="animal-card__header">
+              <div>
+                <h3 class="animal-card__name">Simón</h3>
+                <p class="animal-card__meta">Felino · Atigrado · 8 meses</p>
+              </div>
+              <span class="badge badge-medium">En Tratamiento</span>
+            </div>
+            <p class="animal-card__description">
+              Cursando esquema de antibióticos por infección respiratoria leve; evoluciona favorablemente.
+            </p>
+          </div>
+          <div class="animal-card__footer">
+            <button type="button" class="btn btn-secondary">Revisar evolución</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="animal-card">
+          <div>
+            <div class="animal-card__header">
+              <div>
+                <h3 class="animal-card__name">Nala</h3>
+                <p class="animal-card__meta">Canino · Mestiza · 2 años</p>
+              </div>
+              <span class="badge badge-low">Recuperado</span>
+            </div>
+            <p class="animal-card__description">
+              Con esquema completo de vacunas, chip de identificación y alta veterinaria para familia definitiva.
+            </p>
+          </div>
+          <div class="animal-card__footer">
+            <button type="button" class="btn btn-primary">Asignar hogar</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
